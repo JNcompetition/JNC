@@ -1,150 +1,222 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="金诺竞赛成长资源站：赛事报名、升学通道、丘班测评、真题、益智游戏、数学工具、AI 助手，一站直达。">
-<meta name="theme-color" content="#F6EFE3">
-<title>金诺 · 竞赛成长资源站</title>
-
-<!-- ============================================================
-  这个文件只负责「骨架」：导航 + 首屏 + 搜索 + 8 个挂载点 + 页脚
-  ------------------------------------------------------------
-  【改样式】
-    css/base.css    全站通用（颜色变量、卡片、胶囊、页脚）
-    css/pc.css      只在 ≥769px 生效（左侧固定导航、桌面列数）
-    css/mobile.css  只在 ≤768px 生效（顶部栏、抽屉、两列卡片）
-
-  【改某个板块】
-    data/<板块>.js     只改内容（标题、说明、链接）
-    sections/<板块>.js 只改结构（标题文字、列数、有没有胶囊行）
-
-  【加一个板块】
-    1) 新建 data/xxx.js 和 sections/xxx.js
-    2) 在下面骨架里加一个挂载点：<div id="xxxMount"></div>
-    3) 在页面底部的 script 列表里按顺序加两行
-  ============================================================ -->
-
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/pc.css">
-<link rel="stylesheet" href="css/mobile.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="金诺竞赛成长资源站，汇集五大学科竞赛、近期杯赛、数学实验室、每日思维挑战、升学通道、丘班测评、杯赛真题、益智游戏、数学工具和 AI 助手。">
+  <meta name="theme-color" content="#060e22">
+  <title>金诺竞赛 · 成长资源站</title>
+  <link rel="icon" type="image/webp" href="assets/media-bce1a06d009b55b6.webp">
+  <link rel="stylesheet" href="assets/site-bfed0e03bfff69f4.css">
+  <noscript>
+    <style>.search,.popular,.menu-toggle,.contact,.theme-switch,.motion-switch,[data-contact],#lab,#shelfToggle,.hero-actions,.nav a[href="#lab"]{display:none!important}#resources>noscript p{padding-top:24px}</style>
+  </noscript>
 </head>
-<body class="is-expanded">
-
-<div class="shell">
-
-  <!-- ========== 左栏（PC 显示为固定侧栏，手机显示为抽屉） ========== -->
-  <aside class="rail" id="rail" aria-label="主导航">
-    <div class="brandbar">
-      <a class="brand" href="#top">
-        <img src="logo.png" alt="金诺竞赛">
-        <span class="name"><b>金诺竞赛</b><span>资源站</span></span>
+<body id="top">
+  <svg class="gem-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="glassEdge" color-interpolation-filters="sRGB">
+        <feComponentTransfer><feFuncA type="linear" slope="2.25" intercept="-1.25"/></feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip-link" href="#q">跳到搜索</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top" aria-label="金诺竞赛首页">
+        <span class="seal"><img src="assets/media-bce1a06d009b55b6.webp" width="160" height="177" alt=""></span>
+        <span class="wordmark">金诺竞赛<small lang="en">JINNUO COMPETITION</small></span>
       </a>
-      <button class="rail-toggle" id="railToggle" aria-label="收起导航" aria-expanded="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5L9 12l5.5 5.5"/></svg>
+      <button class="menu-toggle" id="menuBtn" type="button" aria-label="打开导航" aria-controls="navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
+      <nav class="nav" id="navigation" aria-label="资源导航">
+        <a href="#race">竞赛入口</a>
+        <a href="#cup">近期杯赛</a>
+        <a href="#lab">数学实验室</a>
+        <a href="#path">升学通道</a>
+        <a href="#paper">丘班测评</a>
+        <a href="#test">杯赛真题</a>
+        <a href="#game">益智游戏</a>
+        <a href="#tool">数学工具</a>
+        <a href="#ai">AI 助手</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="shelfToggle" type="button" title="收藏与最近访问" aria-label="收藏与最近访问" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.9 6 6.7 1-4.8 4.7 1.1 6.7-5.9-3.1-5.9 3.1 1.1-6.7-4.8-4.7 6.7-1Z"/></svg></button>
+        <button class="theme-switch icon-button" id="themeToggle" type="button" title="切换到白天" aria-label="切换到白天">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/><path d="M17 2v6M14 5h6"/></svg>
+        </button>
+        <button class="contact" type="button" data-contact aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.4c0 4.5-4 8-9 8a10 10 0 0 1-4-.8L3 20l1.4-4A7.3 7.3 0 0 1 3 11.4c0-4.5 4-8 9-8s9 3.5 9 8Z"/><path d="M8 11.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></svg>
+          联系我们
+        </button>
+      </div>
     </div>
-
-    <!-- 导航：href 对应下面各板块的 id -->
-    <nav class="nav">
-      <a href="#race" title="竞赛入口"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18"/><path d="M5 4h11l-2 4 2 4H5"/></svg><span class="lb">竞赛入口</span></a>
-      <a href="#cup" title="杯赛"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v2a4 4 0 0 0 4 4M16 6h3v2a4 4 0 0 1-4 4M12 12v4M9 20h6M10 16h4"/></svg><span class="lb">杯赛</span></a>
-      <a href="#path" title="升学通道"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c0 1.1 2.2 2 5 2s5-.9 5-2v-4.5"/></svg><span class="lb">升学通道</span></a>
-      <a href="#paper" title="丘班测评"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9.5 5V3.8h5V5"/><path d="M9.5 11h5M9.5 15h3.5"/></svg><span class="lb">丘班测评</span></a>
-      <a href="#test" title="杯赛真题"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg><span class="lb">杯赛真题</span></a>
-      <a href="#game" title="益智游戏"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3.2"/><circle cx="9" cy="9" r="1.05"/><circle cx="15" cy="9" r="1.05"/><circle cx="12" cy="15" r="1.05"/></svg><span class="lb">益智游戏</span></a>
-      <a href="#tool" title="数学工具"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 7l-4.2 13M12 7l4.2 13"/></svg><span class="lb">数学工具</span></a>
-      <a href="#ai" title="AI 助手"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l1.9 4.8 4.8 1.9-4.8 1.9L12 17l-1.9-4.8L5.3 10.3l4.8-1.9z"/></svg><span class="lb">AI 助手</span></a>
-    </nav>
-
-    <a class="cta" href="https://mp.weixin.qq.com/mp/profile_ext?action=home&amp;__biz=MzY4NTQ2Njk0Mg==&amp;scene=124#wechat_redirect">联系我们</a>
-    <p class="note">外链均为第三方网站，内容以官方发布为准。</p>
-  </aside>
-
-  <!-- ========== 右侧联系浮窗（PC） ========== -->
-  <aside class="contact-widget" aria-labelledby="contactWidgetTitle">
-    <h2 id="contactWidgetTitle">联系我们</h2>
-    <a class="contact-entry" href="https://mp.weixin.qq.com/mp/profile_ext?action=home&amp;__biz=MzY4NTQ2Njk0Mg==&amp;scene=124#wechat_redirect" target="_blank" rel="noopener noreferrer" aria-label="打开金诺竞赛公众号">
-      <img src="公众号.jpg" alt="金诺竞赛公众号二维码">
-      <span>关注公众号</span>
-    </a>
-    <div class="contact-entry">
-      <img src="企微.png" alt="金诺竞赛企业微信二维码">
-      <span>添加企业微信</span>
-    </div>
-  </aside>
-
-  <!-- ========== 主内容 ========== -->
-  <div class="main" id="top">
-
-    <!-- 手机顶栏 -->
-    <div class="mobilebar">
-      <a class="bar-brand" href="#top"><img src="logo.png" alt="金诺竞赛"><span>金诺竞赛资源站</span></a>
-      <button class="bar-menu" id="menuBtn" aria-label="打开菜单">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-
-    <!-- 首屏：背景图在 css/base.css 的 .hero 里 -->
+  </header>
+  <main>
     <div class="hero">
+      <div class="sky" aria-hidden="true">
+        <div class="horizon">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/media-745e00c06a8bf996.webp">
+            <img src="assets/media-6d1fbb26736ae551.webp" width="1254" height="1254" fetchpriority="high" alt="">
+          </picture>
+        </div>
+        <div class="world">
+          <img hidden id="earthSurface" src="assets/media-37926c3c80d3d8c6.webp" alt="">
+          <img hidden id="earthVapor" src="assets/media-9ea94e551def24b1.webp" alt="">
+          <svg class="orbital track-back" viewBox="0 0 400 400" focusable="false">
+            <g transform="rotate(-20 200 200)">
+              <ellipse cx="200" cy="200" rx="290" ry="91" stroke-width="1.5"/>
+              <path d="M-90 200a290 91 0 0 1 580 0" class="trail" pathLength="100"/>
+            </g>
+            <circle cx="200" cy="200" r="220" stroke-dasharray="1 8" stroke-width="4" opacity=".44" class="dial"/>
+          </svg>
+          <canvas id="globe" width="340" height="340"></canvas>
+          <svg class="orbital track-front" viewBox="0 0 400 400" focusable="false">
+            <g transform="rotate(-20 200 200)">
+              <path d="M490 200a290 91 0 0 1-580 0" stroke-width="1.7"/>
+              <path d="M490 200a290 91 0 0 1-580 0" class="trail" pathLength="100"/>
+              <path d="M490 200a290 91 0 0 1-580 0" class="beacon" pathLength="100"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <canvas id="starfield" aria-hidden="true"></canvas>
+      <div class="meteors" aria-hidden="true"><i></i><i></i></div>
       <div class="wrap">
-        <h1>竞赛升学与成长资源，<em>一站直达</em></h1>
-        <p>涵盖五大学科竞赛、各类杯赛与升学通道，并提供真题、益智游戏、数学工具和 AI 助手，陪伴孩子持续成长。</p>
+        <h1>竞赛与升学，<em>一站直达</em></h1>
+        <p>汇集五大学科竞赛、升学通道、<span>历年真题与实用学习工具</span></p>
+        <form class="search" role="search" id="searchForm" action="#resources">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/></svg>
+          <input id="q" type="search" autocomplete="off" placeholder="搜索赛事、真题、年级或工具" aria-label="站内搜索" enterkeyhint="search" maxlength="80">
+          <button id="clearSearch" class="icon-button" type="button" aria-label="清空搜索" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+          <button class="submit" type="submit">搜索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        </form>
+        <div class="popular">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2c2 6-4 6-3 11 2-1 4-3 5-5 7 5 5 13-3 14C4 21 2 14 7 8c0 2 0 3 1 4 0-4 5-6 5-10Z"/></svg>热门搜索</span>
+          <button type="button">金诺杯</button>
+          <button type="button">AMC 8</button>
+          <button type="button">袋鼠数学</button>
+          <button type="button">丘班测评</button>
+        </div>
+        <div class="hero-actions">
+          <a href="#lab" class="lab-link"><i class="gem" aria-hidden="true" style="--x:0;--y:2"></i>数学实验室<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+          <button id="dailyStart" type="button" aria-haspopup="dialog"><i class="gem" aria-hidden="true" style="--x:1;--y:3"></i><span>每日一题</span></button>
+          <label class="grade-picker">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18l-7 8v5l-4 2v-7z"/></svg>
+            <select id="grade" aria-label="按年级筛选有年级标注的资源">
+              <option value="">全部年级</option>
+              <option value="1">1 年级</option>
+              <option value="2">2 年级</option>
+              <option value="3">3 年级</option>
+              <option value="4">4 年级</option>
+              <option value="5">5 年级</option>
+              <option value="6">6 年级</option>
+              <option value="7">7 年级</option>
+              <option value="8">8 年级</option>
+              <option value="9">9 年级</option>
+              <option value="10">10 年级</option>
+              <option value="11">11 年级</option>
+              <option value="12">12 年级</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+        <button type="button" class="motion-switch" id="motionToggle" aria-label="暂停页面动效" title="暂停页面动效">
+          <svg viewBox="0 0 24 24" class="pause" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>
+          <svg viewBox="0 0 24 24" class="play" aria-hidden="true"><path d="M6.5 4 19 12 6.5 20z" fill="currentColor"/></svg>
+        </button>
       </div>
     </div>
-
-    <!-- 站内搜索 -->
-    <div class="wrap">
-      <div class="searchbar">
-        <input id="q" type="search" placeholder="搜索赛事、工具、年级…" aria-label="站内搜索">
+    <div id="resources" tabindex="-1">
+      <noscript><p class="wrap">可直接浏览下方资源，启用 JavaScript 可进行站内搜索。</p></noscript>
+      <div class="wrap results" id="results" hidden>
+        <p role="status" aria-live="polite" id="summary"></p>
+        <button type="button" id="showAll">查看全部资源</button>
       </div>
-      <p class="empty" id="empty">没有匹配的内容，换个词试试。</p>
+      <section id="race" data-filter><div class="wrap"><div class="sec-head"><h2>竞赛入口</h2></div><div class="grid g3" data-module="race"><a class="card" href="https://www.cms.org.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="specimen math" aria-hidden="true"><img src="assets/media-4a39c68d124080a0.webp" width="840" height="280" alt=""></span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></div><h3>数学竞赛</h3><p>中国数学会官网</p></a><a class="card" href="https://www.cps-net.org.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="specimen physics" aria-hidden="true"><img src="assets/media-4a39c68d124080a0.webp" width="840" height="280" alt=""></span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></div><h3>物理竞赛</h3><p>中国物理学会官网</p></a><a class="card" href="https://www.chemsoc.org.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="specimen chemistry" aria-hidden="true"><img src="assets/media-4a39c68d124080a0.webp" width="840" height="280" alt=""></span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></div><h3>化学竞赛</h3><p>中国化学会官网</p></a><a class="card" href="https://www.czs.org.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="specimen biology" aria-hidden="true"><img src="assets/media-4a39c68d124080a0.webp" width="840" height="280" alt=""></span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></div><h3>生物竞赛</h3><p>生物竞赛相关通知与入口</p></a><a class="card" href="https://www.noi.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="specimen computing" aria-hidden="true"><img src="assets/media-4a39c68d124080a0.webp" width="840" height="280" alt=""></span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></div><h3>信息学竞赛</h3><p>信息学奥赛（NOI）官网</p></a></div></div></section>
+      <section id="cup" data-filter>  <div class="wrap">    <div class="sec-head">      <h2>近期杯赛</h2>      <span class="sub" id="cupUpdated"></span>    </div>    <div class="grid g3" data-module="cup"><a class="card" href="https://mp.weixin.qq.com/s/Ohn5u35Ap0goUHBIg_-NZA" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-0" aria-hidden="true" style="--x:0;--y:0"></span><span class="tag hot">1–9 年级</span></div><h3>金诺杯</h3><p>以赛促学，以赛定级。2026 年 12 月 18 日（周五）17:00–18:30。</p><span class="cup-clock" hidden data-start="2026-12-18T17:00:00+08:00" data-end="2026-12-18T18:30:00+08:00"></span><span class="go">查看通知<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.seedasdan.asia/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-1" aria-hidden="true" style="--x:1;--y:0"></span><span class="tag">官方入口</span></div><h3>阿思丹 ASDAN</h3><p>袋鼠数学、AMC 8/10/12、澳洲 AMC、SASMO 等国际赛事中国区信息。</p><span class="go">进入官网<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.seedasdan.asia/amc8/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-2" aria-hidden="true" style="--x:2;--y:0"></span><span class="tag hot">8 年级及以下</span></div><h3>AMC 8</h3><p>中国区通过 ASDAN 考点报名。1 月 12 日截止报名，1 月 22 日考试。</p><span class="go">进入官网<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.seedasdan.asia/mkchina/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-3" aria-hidden="true" style="--x:3;--y:0"></span><span class="tag hot">1–12 年级</span></div><h3>袋鼠数学 Math Kangaroo</h3><p>设 6 个等级，通过 ASDAN 考点报名。11 月 24 日截止报名，12 月 4 日、5 日考试。</p><span class="go">进入官网<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></div>  </div></section>
+      <section id="lab" data-filter>
+        <div class="wrap">
+          <div class="sec-head"><h2>金诺数学实验室</h2><span class="sub">互动演示</span></div>
+          <div class="lab-grid" data-experiments>
+            <button class="lab-item" type="button" data-lab="solid" data-src="assets/site-4310193d24dadb74.js" data-keys="正方体 长宽高 表面积 体积 展开图" data-grades="4–9" aria-haspopup="dialog" style="--rgb:80,177,255">
+              <span class="gem" aria-hidden="true" style="--x:0;--y:2"></span>
+              <span class="lab-copy"><span class="lab-level">建议 4–9 年级</span><h3>立体几何</h3><span class="lab-desc">旋转长方体，展开六个面</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <button class="lab-item" type="button" data-lab="water" data-src="assets/site-705e0c353a6ac15b.js" data-keys="水箱 水深 体积 排水法" data-grades="5–9" aria-haspopup="dialog" style="--rgb:36,209,197">
+              <span class="gem" aria-hidden="true" style="--x:1;--y:2"></span>
+              <span class="lab-copy"><span class="lab-level">建议 5–9 年级</span><h3>容积与水位</h3><span class="lab-desc">放入物块，观察水面升高</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <button class="lab-item" type="button" data-lab="travel" data-src="assets/site-21053f65e0b3445f.js" data-keys="相向 同向 速度 路程 时间" data-grades="3–9" aria-haspopup="dialog" style="--rgb:255,145,66">
+              <span class="gem" aria-hidden="true" style="--x:2;--y:2"></span>
+              <span class="lab-copy"><span class="lab-level">建议 3–9 年级</span><h3>行程问题</h3><span class="lab-desc">改变车速，比较相遇与追及</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <button class="lab-item" type="button" data-lab="area" data-src="assets/site-54cfd9ba34656a60.js" data-keys="面积切割 拼接 平行四边形 三角形 等积" data-grades="3–8" aria-haspopup="dialog" style="--rgb:121,210,108">
+              <span class="gem" aria-hidden="true" style="--x:3;--y:2"></span>
+              <span class="lab-copy"><span class="lab-level">建议 3–8 年级</span><h3>面积拼合</h3><span class="lab-desc">切开再拼，推导面积公式</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <button class="lab-item" type="button" data-lab="count" data-src="assets/site-4861e6da9befdc63.js" data-keys="组合数学 计数 枚举 排列组合" data-grades="4–9" aria-haspopup="dialog" style="--rgb:181,126,255">
+              <span class="gem" aria-hidden="true" style="--x:0;--y:3"></span>
+              <span class="lab-copy"><span class="lab-level">建议 4–9 年级</span><h3>排列与组合</h3><span class="lab-desc">先选队员，再排接力顺序</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+            <button class="lab-item" type="button" data-lab="daily" data-src="assets/site-8c6e5891bdef5d96.js" data-keys="每日一题 思维训练 每日挑战" data-grades="3–9" aria-haspopup="dialog" style="--rgb:255,183,68">
+              <span class="gem" aria-hidden="true" style="--x:1;--y:3"></span>
+              <span class="lab-copy"><span class="lab-level">建议 3–9 年级</span><h3>每日思维挑战</h3><span class="lab-desc">每天一道题，附提示与解析</span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="path" data-filter><div class="wrap"><div class="sec-head"><h2>升学通道</h2></div><div class="grid g2" data-module="path"><a class="card big" href="https://join-tsinghua.edu.cn/gnxs/sxrcpyjh.htm" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-4" aria-hidden="true" style="--x:0;--y:1"></span><span class="tag official">官方</span></div><h3>清华“丘班”</h3><p>丘成桐数学科学领军人才培养计划：简章、报名、测试结果都在清华本科招生网发布，每年 9–10 月出简章。</p><span class="go">看招生简章<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card big" href="https://join-tsinghua.edu.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-5" aria-hidden="true" style="--x:1;--y:1"></span><span class="tag official">官方</span></div><h3>清华大学本科招生网</h3><p>强基计划、学科体验营、数学人才培养计划的统一入口。</p><span class="go">进入网站<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.gotopku.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-6" aria-hidden="true" style="--x:2;--y:1"></span><span class="tag official">官方</span></div><h3>北京大学本科招生网</h3><p>强基计划、数学英才班等</p><span class="go">进入网站<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://zsb.ustc.edu.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-7" aria-hidden="true" style="--x:3;--y:1"></span></div><h3>中科大少年班 / 少创班</h3><p>初中阶段可关注的拔尖通道</p><span class="go">进入网站<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.yau-awards.com/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-0" aria-hidden="true" style="--x:0;--y:0"></span><span class="tag">初中可报</span></div><h3>丘成桐中学科学奖</h3><p>科研类赛事，含数学奖，适合有课题能力的孩子</p><span class="go">进入官网<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></div></div></section>
+      <section id="paper" data-filter><div class="wrap"><div class="sec-head"><h2>丘班测评通道</h2></div><div class="grid g3" data-module="paper"><a class="card" href="https://mathstalents.com/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span><span class="tag hot">6 年级</span></div><h3>丘班测评通道（mathstalents）</h3><p>针对六年级学生进行数学能力测试</p><span class="go">进入官网<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://mp.weixin.qq.com/s/o_ho_dFj4XBm_RkyUEmc6w?scene=1&amp;click_id=1422871734" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-14" aria-hidden="true" style="--x:2;--y:3"></span></div><h3>2026 年云师附丘班通知</h3><p>2026 年云师附丘班未自行举办，而是使用 mathstalents 测评结果初筛</p><span class="go">进入公众号<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="http://223.4.248.210:9100/inno_tal/qctsnb/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-14" aria-hidden="true" style="--x:2;--y:3"></span></div><h3>2025 年云师附丘班通知</h3><p>历史通知存档</p><span class="go">进入网站<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></div></div></section>
+      <section id="test" data-filter><div class="wrap"><div class="sec-head"><h2>杯赛真题</h2></div><div class="chips" data-module="testChips"><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>AMC 8/10<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>袋鼠数学<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>华数之星<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>迎春之星<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>希望数学<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>maths talents<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>走美杯<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://pan.baidu.com/s/1DXeEmN43hoYVdMSKhvIj2A?pwd=7f3p" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>WMO<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></div></section>
+      <section id="game" data-filter><div class="wrap"><div class="sec-head"><h2>益智游戏</h2></div><div class="grid g4" data-module="game"><a class="card" href="https://sudoku.com/zh" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-16 gem-alt" aria-hidden="true" style="--x:0;--y:0"></span><span class="tag">4 年级+</span></div><h3>今日数独</h3><p>6 种难度，支持每日挑战</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/njq/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-17 gem-alt" aria-hidden="true" style="--x:1;--y:0"></span><span class="tag hot">1–6 年级 · 对战</span></div><h3>牛角棋</h3><p>对战益智游戏</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/jing/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-18 gem-alt" aria-hidden="true" style="--x:2;--y:0"></span><span class="tag">3 年级+</span></div><h3>飞行井字棋</h3><p>不同于一般井字棋，棋子可以飞哦！</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/cube/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-19 gem-alt" aria-hidden="true" style="--x:3;--y:0"></span><span class="tag">3 年级+</span></div><h3>魔方还原</h3><p>看看你需要多久</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/szhrd/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-20 gem-alt" aria-hidden="true" style="--x:0;--y:1"></span><span class="tag">逻辑规划</span></div><h3>数字华容道</h3><p>移动数字方块，按顺序完成排列</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/cfxxl/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-21 gem-alt" aria-hidden="true" style="--x:1;--y:1"></span><span class="tag">乘法口诀</span></div><h3>乘法消消乐</h3><p>用消除游戏练习乘法口诀</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/fjzys/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-22 gem-alt" aria-hidden="true" style="--x:2;--y:1"></span><span class="tag">数与代数</span></div><h3>数字碰碰乐</h3><p>拖动小数碰大数，练习分解质因数</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://edui123.com/24/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-23 gem-alt" aria-hidden="true" style="--x:3;--y:1"></span><span class="tag">心算挑战</span></div><h3>24 点挑战</h3><p>用四则运算组合出 24，锻炼心算与思维</p><span class="go">去玩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></div><div class="chips" data-module="gameChips"><a class="chip" href="https://edui123.com/xiaogou/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-19 gem-alt" aria-hidden="true" style="--x:3;--y:0"></span>自由狗<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://edui123.com/hrd/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-20 gem-alt" aria-hidden="true" style="--x:0;--y:1"></span>方向华容道<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://edui123.com/wzq/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-16 gem-alt" aria-hidden="true" style="--x:0;--y:0"></span>数对五子棋<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://edui123.com/chaidan/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-27 gem-alt" aria-hidden="true" style="--x:3;--y:2"></span>拆弹专家（猜数字）<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></div></section>
+      <section id="tool" data-filter><div class="wrap"><div class="sec-head"><h2>数学工具</h2></div><div class="grid g3" data-module="tool"><a class="card" href="https://www.geogebra.org/calculator" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-24 gem-alt" aria-hidden="true" style="--x:0;--y:2"></span><span class="tag hot">讲题神器</span></div><h3>GeoGebra 图形计算器</h3><p>函数图像、动点轨迹、几何变换，课堂演示首选</p><span class="go">打开<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.geogebra.org/3d" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-25 gem-alt" aria-hidden="true" style="--x:1;--y:2"></span><span class="tag hot">立体几何</span></div><h3>GeoGebra 3D</h3><p>旋转体、截面、展开图、三视图——立体几何专用</p><span class="go">打开<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.desmos.com/calculator?lang=zh-CN" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-26 gem-alt" aria-hidden="true" style="--x:2;--y:2"></span></div><h3>Desmos</h3><p>中文界面，作图快，适合函数与不等式</p><span class="go">打开<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></div><div class="chips" data-module="toolChips"><a class="chip" href="https://www.latexlive.com/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-21 gem-alt" aria-hidden="true" style="--x:1;--y:1"></span>LaTeX 公式编辑<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://excalidraw.com/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-18 gem-alt" aria-hidden="true" style="--x:2;--y:0"></span>Excalidraw 白板<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://www.desmos.com/3d?lang=zh-CN" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-25 gem-alt" aria-hidden="true" style="--x:1;--y:2"></span>Desmos 3D<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://www.ilovepdf.com/zh-cn" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-15" aria-hidden="true" style="--x:3;--y:3"></span>PDF 工具<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://tinypng.com/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-11" aria-hidden="true" style="--x:3;--y:2"></span>图片压缩<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://cli.im/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-16 gem-alt" aria-hidden="true" style="--x:0;--y:0"></span>二维码<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></div></section>
+      <section id="ai" data-filter><div class="wrap"><div class="sec-head"><h2>AI 助手</h2></div><div class="grid g3" data-module="ai"><a class="card" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-28 gem-alt" aria-hidden="true" style="--x:0;--y:3"></span></div><h3>DeepSeek</h3><p>讲题、出同类题、解释错因</p><span class="go">打开<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-29 gem-alt" aria-hidden="true" style="--x:1;--y:3"></span></div><h3>Kimi</h3><p>长文档、真题卷快速读</p><span class="go">打开<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a><a class="card" href="https://www.doubao.com/" target="_blank" rel="noopener noreferrer nofollow"><div class="card-head"><span class="gem gem-30 gem-alt" aria-hidden="true" style="--x:2;--y:3"></span></div><h3>豆包</h3><p>语音问、拍照搜题</p><span class="go">打开<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></span></a></div><div class="chips" data-module="aiChips"><a class="chip" href="https://tongyi.aliyun.com/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-31 gem-alt" aria-hidden="true" style="--x:3;--y:3"></span>通义千问<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-13" aria-hidden="true" style="--x:1;--y:3"></span>智谱清言<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><a class="chip" href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer nofollow"><span class="gem gem-6" aria-hidden="true" style="--x:2;--y:1"></span>文心一言<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div></div></section>
     </div>
-
-    <!-- ========== 8 个板块挂载点 ==========
-         每个板块的标题、网格、内容都在对应文件里，这里只留一行 -->
-    <div id="raceMount"></div>
-    <div id="cupMount"></div>
-    <div id="pathMount"></div>
-    <div id="paperMount"></div>
-    <div id="testMount"></div>
-    <div id="gameMount"></div>
-    <div id="toolMount"></div>
-    <div id="aiMount"></div>
-
-    <footer>
-      <div class="wrap">
-        <div>© 金诺竞赛 · 竞赛成长资源站</div>
-        <div>外链均为第三方网站，内容以官方发布为准</div>
-      </div>
-    </footer>
-  </div>
-</div>
-
-<!-- ========== 脚本加载顺序（不能打乱） ==========
-     1) 所有 data/*.js      → 先把内容挂到 window.SITE_DATA
-     2) 所有 sections/*.js  → 再用内容生成每个 <section>
-     3) data/render.js      → 最后把 [data-module] 填满
-     4) js/app.js           → 交互（导航/搜索） -->
-<script src="data/race.js"></script>
-<script src="data/cup.js"></script>
-<script src="data/path.js"></script>
-<script src="data/paper.js"></script>
-<script src="data/test.js"></script>
-<script src="data/game.js"></script>
-<script src="data/tool.js"></script>
-<script src="data/ai.js"></script>
-
-<script src="sections/race.js"></script>
-<script src="sections/cup.js"></script>
-<script src="sections/path.js"></script>
-<script src="sections/paper.js"></script>
-<script src="sections/test.js"></script>
-<script src="sections/game.js"></script>
-<script src="sections/tool.js"></script>
-<script src="sections/ai.js"></script>
-
-<script src="data/render.js"></script>
-<script src="js/app.js"></script>
+  </main>
+  <footer>
+    <div class="wrap foot-inner">
+      <p>© 金诺竞赛 · 成长资源站</p>
+      <p>第三方网站的报名时间与活动信息以官方发布为准。</p>
+      <button type="button" data-contact aria-haspopup="dialog">联系我们</button>
+      <noscript><a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&amp;__biz=MzY4NTQ2Njk0Mg==&amp;scene=124#wechat_redirect" rel="noopener noreferrer">关注公众号</a></noscript>
+    </div>
+  </footer>
+  <a class="back-top" id="backTop" href="#top" aria-label="回到顶部" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 20V8M6 14l6-6 6 6"/></svg>
+  </a>
+  <dialog id="labPanel" aria-labelledby="labTitle">
+    <div class="lab-top">
+      <div><small>金诺数学实验室</small><h2 id="labTitle"></h2></div>
+      <button class="icon-button" id="closeLab" type="button" autofocus aria-label="关闭实验"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="labContent"></div>
+  </dialog>
+  <dialog class="contact-panel" id="contactPanel" aria-labelledby="contactTitle">
+    <div class="panel-head">
+      <h2 id="contactTitle">联系金诺竞赛</h2>
+      <button class="icon-button" id="closePanel" type="button" autofocus aria-label="关闭">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="qr-grid">
+      <div><img loading="lazy" src="assets/media-4c5881032304ac7e.jpg" width="180" height="180" alt="金诺竞赛公众号二维码">关注公众号</div>
+      <div><img loading="lazy" src="assets/media-093b610f098eedf0.png" width="180" height="180" alt="金诺竞赛企业微信二维码">添加企业微信</div>
+    </div>
+    <p>请用微信扫码，手机端可长按保存二维码后识别。</p>
+    <a class="wechat" href="https://mp.weixin.qq.com/mp/profile_ext?action=home&amp;__biz=MzY4NTQ2Njk0Mg==&amp;scene=124#wechat_redirect" target="_blank" rel="noopener noreferrer">打开金诺竞赛公众号 ↗</a>
+  </dialog>
+  <script defer src="assets/site-b016fff20f60fd10.js"></script>
 </body>
 </html>
