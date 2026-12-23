@@ -15,10 +15,11 @@
   const adapter = 'lookupJinnuoGradebook';
   function standaloneAllowed() {
     return standalone && !panel && !previewPin && window.top === window.self &&
-      (location.protocol === 'file:' || location.protocol === 'https:') &&
+      (location.protocol === 'file:' || (workbookMode && location.protocol === 'https:')) &&
       !location.search && !location.hash && !location.username && !location.password &&
       typeof window[adapter] === 'function';
   }
+  const offlineSite = standalone && !workbookMode;
   function clearPhone() {
     $('phone').value = '';
     $('phoneMask').textContent = '';
@@ -42,7 +43,7 @@
     if (button.disabled || screen !== 'report' || !displayed || document.hidden) return;
     const id = viewId;
     const active = () => id === viewId && screen === 'report' && (!panel || panel.open) &&
-      !document.hidden && Date.now() < expires && (!trial || standaloneAllowed());
+      (offlineSite || (!document.hidden && Date.now() < expires)) && (!trial || standaloneAllowed());
     const childLabel = family ? (displayed === family[0] ? '孩子一' : '孩子二') : '';
     button.disabled = true;
     $('pdfLabel').textContent = '正在生成…';
@@ -152,6 +153,7 @@
 
   function expireSoon() {
     clearTimeout(timer);
+    if (offlineSite) return;
     expires = Date.now() + 300000;
     timer = setTimeout(previewPin ? offline : checkTime, 300000);
   }
@@ -378,7 +380,7 @@
   }
 
   function report(data) {
-    if (document.hidden || !data || Object.keys(data).length !== 1) return offline();
+    if ((document.hidden && !offlineSite) || !data || Object.keys(data).length !== 1) return offline();
     let first;
     if (Object.hasOwn(data,'report')) {
       first = projectReport(data.report);
@@ -463,6 +465,7 @@
       input.addEventListener(type, event => event.preventDefault());
     }
     function leaveTrial() {
+      if (offlineSite) return;
       clearPhone();
       checkTime();
       if (screen === 'report' || (screen === 'identify' && fields.disabled)) {

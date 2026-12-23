@@ -114,7 +114,9 @@
       }
       if(!values.some(Boolean)) continue;
       const [school,phone,award,recommendedClass,...answers]=values;
-      check(school===title && /^100[0-9]{8}$/.test(phone));
+      // 电话允许 11 位常规手机号或 100 开头的虚构号；号码格式异常的行跳过
+      check(school===title);
+      if(!/^(?:1[3-9][0-9]{9}|100[0-9]{8})$/.test(phone)) continue;
       check([award,recommendedClass].every(v=>v.length<=60 && !/[<>\r\n]|\d{6}/.test(v)));
       const marks=answers.map(v=>{
         check(v==='' || v==='0' || v==='1');
@@ -145,14 +147,19 @@
     const shared='xl/sharedStrings.xml';
     const strings=zip.has(shared)?parts(await zip.xml(shared,'sst'),'si').map(rich):[];
     const households=new Map();
-    for(const [index,sheet] of sheets.entries()) {
-      const title='四五六七'[index]+'年级';
+    const grades={'四年级':4,'五年级':5,'六年级':6,'七年级':7};
+    const found=new Set();
+    for(const sheet of sheets) {
+      const title=sheet.getAttribute('name');
+      const grade=grades[title];
       const id=sheet.getAttribute('r:id') || Array.from(sheet.attributes).find(a=>a.localName==='id')?.value;
-      check(sheet.getAttribute('name')===title && targets.has(id));
+      check(grade && !found.has(title) && targets.has(id));
+      found.add(title);
       const data=await zip.xml(targets.get(id),'worksheet');
       targets.delete(id);
-      loadSheet(data,index+4,title,strings,households);
+      loadSheet(data,grade,title,strings,households);
     }
+    check(found.size===4);
     return households;
   };
 })();
