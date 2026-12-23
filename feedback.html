@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>金诺杯 · 试卷分析 | 金诺竞赛资源站</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/cup-feedback-e5bfefbc580dd37e.css">
+  <link rel="stylesheet" href="./assets/cup-lesson-reader-7ca9dbcb3cc5ff62.css">
+  <script defer src="./assets/cup-lessons-7b1bca89097f138b.js"></script>
+  <script defer src="./assets/cup-lesson-reader-1d510adbf9fd3c66.js"></script>
+  <script defer src="./assets/cup-gradebook-d3b6f18490a5e836.js"></script>
+  <script defer src="./assets/cup-workbook-f3fbeeacaf73d197.js"></script>
+  <script defer src="./assets/cup-pdf-344581ee2319921b.js"></script>
+  <script defer src="./assets/cup-report-aeab8af142a36084.js"></script>
+</head>
+<body class="lessonPage">
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="14" fill="none" stroke="#80d3ff" stroke-width="2"/>
+          <ellipse cx="20" cy="20" rx="20" ry="7" transform="rotate(-34 20 20)" fill="none" stroke="#80d3ff" stroke-width="1.7"/>
+          <path fill="#ffca72" d="m19 9 2 6 6 2-6 2-2 6-2 6-6-2 6-2z"/>
+        </svg>
+        金诺竞赛
+      </div>
+      <a href="./index.html#cup">← 返回近期杯赛</a>
+    </div>
+  </header>
+  <main class="wrap lessonMain">
+    <div class="lessonIntro">
+      <p class="eyebrow">2026 秋季 · 数学综合能力测评</p>
+      <h1>金诺杯 <span>·</span> 试卷分析</h1>
+    </div>
+    <div id="grades" class="gradeTabs" role="group" aria-label="选择年级">
+      <button type="button" data-grade="4" aria-pressed="true" aria-controls="catalog lesson">四年级</button>
+      <button type="button" data-grade="5" aria-pressed="false" aria-controls="catalog lesson">五年级</button>
+      <button type="button" data-grade="6" aria-pressed="false" aria-controls="catalog lesson">六年级</button>
+      <button type="button" data-grade="7" aria-pressed="false" aria-controls="catalog lesson">七年级</button>
+    </div>
+    <section id="personal" aria-label="个人反馈">
+      <div id="workbookLookup" hidden>
+        <h2>成绩查询 <span>虚构数据测试</span></h2>
+        <p id="lookupHelp">请输入虚构成绩表中的 11 位报名手机号，查看获奖情况、推荐班型和逐题反馈。</p>
+      </div>
+      <div id="loading" role="status" hidden>正在载入…</div>
+      <div id="unavailable" hidden>暂时无法查询，请刷新页面。</div>
+      <section id="lookup" hidden>
+        <form id="identify" autocomplete="off" novalidate>
+          <fieldset disabled>
+            <input id="phone" aria-label="报名手机号" aria-describedby="lookupHelp" type="tel" autocomplete="off" inputmode="numeric"
+                   placeholder="11 位报名手机号" maxlength="11" pattern="1[0-9]{10}" required>
+            <span id="phoneMask" hidden></span>
+            <button type="submit" id="query">查看个人反馈</button>
+          </fieldset>
+        </form>
+        <p role="status" id="message"></p>
+      </section>
+      <button type="button" id="exit" hidden>退出并返回试题</button>
+    <section id="report" hidden aria-label="个人反馈">
+      <p class="sampleNotice">虚构数据 · 仅用于测试查询和导出。</p>
+      <div id="family" role="group" aria-label="切换孩子的反馈" hidden>
+        <span>本次有两份反馈</span>
+        <button type="button" id="childOne" aria-pressed="false" aria-controls="summaryTitle questions">孩子一</button>
+        <button type="button" id="childTwo" aria-pressed="false" aria-controls="summaryTitle questions">孩子二</button>
+      </div>
+      <div class="summary">
+        <div class="reportHeading">
+          <h2 id="summaryTitle" tabindex="-1" aria-live="polite">本次结果</h2>
+          <button type="button" id="exportPdf" aria-describedby="pdfHint" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            <span id="pdfLabel">导出 PDF</span>
+          </button>
+        </div>
+        <p id="pdfHint">导出当前孩子的奖项、推荐班型、板块统计和逐题反馈。原题、答案和详解仅在网页查看。下载的文件不会随网页清空，请妥善保管。</p>
+        <p id="pdfStatus" role="status" aria-live="polite"></p>
+        <dl class="resultFields">
+          <div>
+            <dt>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="9" r="6.5"/><path d="M8 14.5 6 22l6-3 6 3-2-7.5"/>
+                <path fill="currentColor" stroke="none" d="M12 5l1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4Z"/>
+              </svg>
+              获奖情况
+            </dt>
+            <dd id="award"></dd>
+          </div>
+          <div>
+            <dt>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 9 10-5 10 5-10 5ZM6 11v6q6 5 12 0v-6M22 9v8"/>
+              </svg>
+              推荐班型
+            </dt>
+            <dd id="recommendedClass"></dd>
+          </div>
+        </dl>
+        <details id="moduleStats" hidden>
+          <summary>查看掌握情况与板块统计</summary>
+          <div id="overview"></div>
+          <table id="moduleBreakdown" aria-label="按板块统计已标注的反馈条数">
+            <thead><tr><th scope="col">板块</th><th scope="col">掌握</th><th scope="col">未完全掌握</th></tr></thead>
+            <tbody id="moduleRows"></tbody>
+          </table>
+        </details>
+        <p id="notes"></p>
+      </div>
+      <div class="sectionTitle">
+        <h2 id="analysisTitle">逐题分析与详解</h2>
+        <div id="filters" role="group" aria-label="筛选反馈">
+          <button type="button" aria-pressed="true">全部</button>
+          <button type="button" aria-pressed="false">掌握</button>
+          <button type="button" aria-pressed="false">未完全掌握</button>
+        </div>
+      </div>
+      <div id="lessonTools" hidden>
+        <span id="lessonHint"></span>
+        <button type="button" id="toggleLessons" aria-controls="questions">全部展开</button>
+      </div>
+      <table id="analysisTable" aria-labelledby="analysisTitle">
+        <thead><tr>
+          <th scope="col">题号</th><th scope="col">板块</th><th scope="col">难度</th>
+          <th scope="col">考点</th><th scope="col">是否掌握</th><th scope="col">逐题反馈</th>
+        </tr></thead>
+        <tbody id="questions"></tbody>
+      </table>
+      <p id="empty" role="status" hidden>暂无对应反馈。</p>
+      <p class="expiry">每次查询结果最多展示 5 分钟，切换窗口或标签页会清空当前内容。</p>
+    </section>
+
+    </section>
+
+    <div class="lessonGrid">
+      <nav class="questionRail" aria-labelledby="catalogTitle">
+        <h2 id="catalogTitle">题目目录</h2>
+        <div id="catalog"></div>
+      </nav>
+      <article id="lesson" class="lessonCard" aria-labelledby="topic">
+        <div class="questionHead" aria-live="polite" aria-atomic="true">
+          <p id="position"></p>
+          <h2 id="topic" tabindex="-1">原题与解析</h2>
+          <p id="meta"></p>
+        </div>
+        <div id="content">
+          <noscript>请启用 JavaScript 后查看原题与解析。</noscript>
+        </div>
+        <div class="lessonNav">
+          <button type="button" id="prev" aria-controls="lesson" disabled>← 上一题</button>
+          <button type="button" id="next" aria-controls="lesson" disabled>下一题 →</button>
+        </div>
+      </article>
+    </div>
+    <p class="lessonFoot">点击题图可放大，再次点击可还原。放大后可滑动查看细节。</p>
+  </main>
+</body>
+</html>
